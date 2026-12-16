@@ -1,30 +1,37 @@
-# React + TypeScript + Vite
+# 🎥 Attendance AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A desktop app for AI-based attendance using live cameras. It shows camera feeds in real time with detected faces highlighted.
 
-Currently, two official plugins are available:
+It works with [attendance-ai-backend](https://github.com/codegsaini/attendance-ai-backend), a Python (FastAPI + OpenCV) server that reads the cameras, runs face detection and streams the frames to this app over Socket.IO.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
 
-## Expanding the ESLint configuration
+- **Live camera feeds** from USB cameras or network camera URLs
+- **Face detection in real time:** faces are marked on each frame by the backend
+- **Multiple cameras:** start and stop each stream on its own, or stop all at once
+- **Error reporting:** the backend reports when a camera isn't found, has no video, or sends a corrupt frame
+- **Desktop app:** packaged for Windows with Electron
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## 🛠️ Tech stack
 
-- Configure the top-level `parserOptions` property like this:
+| Part | Tech |
+|---|---|
+| App | Electron, React 18, Vite, React Router, Sass |
+| Real-time | Socket.IO client |
+| Backend | Python, FastAPI, OpenCV, python-socketio, Docker ([attendance-ai-backend](https://github.com/codegsaini/attendance-ai-backend)) |
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+## 🚀 Run locally
+
+1. Start the backend (it listens on port 7000). See [attendance-ai-backend](https://github.com/codegsaini/attendance-ai-backend).
+2. Then run the app:
+
+```bash
+npm install
+npm run dev
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+To build the Windows installer:
+
+```bash
+npm run build
+```
